@@ -1,0 +1,12 @@
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+lora-output/
+test-output/
+outputs/
+checkpoints/
+
+__pycache__/
+.env
