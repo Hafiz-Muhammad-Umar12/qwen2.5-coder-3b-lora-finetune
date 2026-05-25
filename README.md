@@ -1,74 +1,71 @@
+# Qwen2.5-Coder-3B Agentic Fine-Tuning
+
+This project provides a comprehensive pipeline for fine-tuning the **Qwen2.5-Coder-3B** model to enhance its instruction-following and agentic capabilities. It supports both full Supervised Fine-Tuning (SFT) and Parameter-Efficient Fine-Tuning (PEFT) using LoRA.
+
+## 🚀 Overview
+
+The goal of this project is to take the powerful Qwen2.5-Coder-3B base model and adapt it for specific agentic workflows using a custom instruction-based dataset.
+
+### Key Features
+- **Dual Training Modes**: Supports both standard Fine-Tuning and LoRA (Low-Rank Adaptation).
+- **Optimized for Coding/Agents**: Leverages the Qwen2.5-Coder architecture, which is state-of-the-art for open-source code LLMs.
+- **Customizable Pipeline**: Easily swap datasets or adjust training hyperparameters.
+- **Hugging Face Integration**: Built on top of `transformers`, `peft`, and `datasets`.
+
+## 🛠️ Tech Stack
+
+- **Base Model**: [Qwen2.5-Coder-3B](https://huggingface.co/Qwen/Qwen2.5-Coder-3B)
+- **Frameworks**: PyTorch, Hugging Face Transformers
+- **Efficiency**: PEFT (LoRA) for reduced VRAM usage
+- **Data Handling**: Hugging Face Datasets
+
+## 📂 Project Structure
+
+- `training/`: Contains the core training scripts.
+  - `train.py`: Standard Supervised Fine-Tuning (SFT) script.
+  - `train_lora.py`: Efficient fine-tuning using LoRA.
+- `dataset/`: Storage for training data.
+  - `agentic_dataset.jsonl`: The instruction-response dataset used for training.
+- `lora-output/` / `test-output/`: Directories for checkpoints and logging.
+- `lora-model/` / `test-model/`: Final saved model weights.
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Ensure you have the following libraries installed:
+
+```bash
+pip install torch transformers datasets peft accelerate
+```
+
+### Training
+
+#### 1. LoRA Fine-Tuning (Recommended)
+LoRA allows you to fine-tune the model with significantly less memory.
+
+```bash
+python training/train_lora.py
+```
+
+#### 2. Full Fine-Tuning
+For full parameter updates (requires more VRAM):
+
+```bash
+python training/train.py
+```
+
+## 📊 Dataset Format
+
+The project uses a JSONL format for training data. Each entry should follow this structure:
+
+```json
+{"instruction": "Your task description", "output": "The expected agent response"}
+```
+
+## 📜 License
+
+This project follows the licensing terms of the base Qwen2.5-Coder model. Please refer to the [Qwen2.5-Coder License](https://huggingface.co/Qwen/Qwen2.5-Coder-3B/blob/main/LICENSE) for more details.
+
 ---
-license: other
-license_name: qwen-research
-license_link: https://huggingface.co/Qwen/Qwen2.5-Coder-3B/blob/main/LICENSE
-language:
-- en
-base_model:
-- Qwen/Qwen2.5-3B
-pipeline_tag: text-generation
-library_name: transformers
-tags:
-- code
-- qwen
-- qwen-coder
-- codeqwen
----
-
-# Qwen2.5-Coder-3B
-
-## Introduction
-
-Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen). As of now, Qwen2.5-Coder has covered six mainstream model sizes, 0.5, 1.5, 3, 7, 14, 32 billion parameters, to meet the needs of different developers. Qwen2.5-Coder brings the following improvements upon CodeQwen1.5:
-
-- Significantly improvements in **code generation**, **code reasoning** and **code fixing**. Base on the strong Qwen2.5, we scale up the training tokens into 5.5 trillion including source code, text-code grounding, Synthetic data, etc. Qwen2.5-Coder-32B has become the current state-of-the-art open-source codeLLM, with its coding abilities matching those of GPT-4o.
-- A more comprehensive foundation for real-world applications such as **Code Agents**. Not only enhancing coding capabilities but also maintaining its strengths in mathematics and general competencies.
-
-**This repo contains the 3B Qwen2.5-Coder model**, which has the following features:
-- Type: Causal Language Models
-- Training Stage: Pretraining
-- Architecture: transformers with RoPE, SwiGLU, RMSNorm, Attention QKV bias and tied word embeddings
-- Number of Parameters: 3.09B
-- Number of Paramaters (Non-Embedding): 2.77B
-- Number of Layers: 36
-- Number of Attention Heads (GQA): 16 for Q and 2 for KV
-- Context Length: Full 32,768 tokens
-  
-**We do not recommend using base language models for conversations.** Instead, you can apply post-training, e.g., SFT, RLHF, continued pretraining, etc., or fill in the middle tasks on this model.
-
-For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2.5-coder-family/), [GitHub](https://github.com/QwenLM/Qwen2.5-Coder), [Documentation](https://qwen.readthedocs.io/en/latest/), [Arxiv](https://arxiv.org/abs/2409.12186).
-
-## Requirements
-
-The code of Qwen2.5-Coder has been in the latest Hugging face `transformers` and we advise you to use the latest version of `transformers`.
-
-With `transformers<4.37.0`, you will encounter the following error:
-```
-KeyError: 'qwen2'
-```
-
-
-## Evaluation & Performance
-
-Detailed evaluation results are reported in this [📑 blog](https://qwenlm.github.io/blog/qwen2.5-coder-family/).
-
-For requirements on GPU memory and the respective throughput, see results [here](https://qwen.readthedocs.io/en/latest/benchmark/speed_benchmark.html).
-
-## Citation
-
-If you find our work helpful, feel free to give us a cite.
-
-```
-@article{hui2024qwen2,
-      title={Qwen2. 5-Coder Technical Report},
-      author={Hui, Binyuan and Yang, Jian and Cui, Zeyu and Yang, Jiaxi and Liu, Dayiheng and Zhang, Lei and Liu, Tianyu and Zhang, Jiajun and Yu, Bowen and Dang, Kai and others},
-      journal={arXiv preprint arXiv:2409.12186},
-      year={2024}
-}
-@article{qwen2,
-      title={Qwen2 Technical Report}, 
-      author={An Yang and Baosong Yang and Binyuan Hui and Bo Zheng and Bowen Yu and Chang Zhou and Chengpeng Li and Chengyuan Li and Dayiheng Liu and Fei Huang and Guanting Dong and Haoran Wei and Huan Lin and Jialong Tang and Jialin Wang and Jian Yang and Jianhong Tu and Jianwei Zhang and Jianxin Ma and Jin Xu and Jingren Zhou and Jinze Bai and Jinzheng He and Junyang Lin and Kai Dang and Keming Lu and Keqin Chen and Kexin Yang and Mei Li and Mingfeng Xue and Na Ni and Pei Zhang and Peng Wang and Ru Peng and Rui Men and Ruize Gao and Runji Lin and Shijie Wang and Shuai Bai and Sinan Tan and Tianhang Zhu and Tianhao Li and Tianyu Liu and Wenbin Ge and Xiaodong Deng and Xiaohuan Zhou and Xingzhang Ren and Xinyu Zhang and Xipin Wei and Xuancheng Ren and Yang Fan and Yang Yao and Yichang Zhang and Yu Wan and Yunfei Chu and Yuqiong Liu and Zeyu Cui and Zhenru Zhang and Zhihao Fan},
-      journal={arXiv preprint arXiv:2407.10671},
-      year={2024}
-}
-```
+*Developed for enhancing Agentic AI capabilities.*
